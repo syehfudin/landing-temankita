@@ -60,3 +60,4 @@ https://temankita.id/assets/og/og-404.jpg          200 image/jpeg 54269
 - Teks mulai x=140 (10% tepi=120), lebar maks 820 (kanan <=1060, batas 1080).
 - Baris bawah (brand) berakhir <=552 (batas bawah 567).
 - /assets/logo.png tidak diubah; kartu memakai /assets/og/og-*.jpg (baru).
+- Debugger dibuka di browser 2026-12-22 15:22:51: halaman menampilkan 'Log into Facebook to use this tool' (butuh login, tidak bisa diotomasi).
