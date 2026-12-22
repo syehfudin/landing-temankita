@@ -1,0 +1,13 @@
+﻿A3 HEAD AUDIT - 2026-12-22 15:07:47 lokal (sebelum deploy)
+file                             title  desc  h1 main   cur canonical
+\404.html                           41    90   1    1     0 
+\area-layanan.html                  46   112   1    1     1 https://temankita.id/area-layanan
+\index.html                         50   129   1    1     0 https://temankita.id/
+\kontak.html                        55   117   1    1     1 https://temankita.id/kontak
+\tentang.html                       55   114   1    1     1 https://temankita.id/tentang
+\layanan\cctv.html                  54   125   1    1     1 https://temankita.id/layanan/cctv
+\layanan\jaringan.html              44   125   1    1     1 https://temankita.id/layanan/jaringan
+\layanan\live-streaming.html        48   129   1    1     1 https://temankita.id/layanan/live-streaming
+\layanan\multimedia-event.html      47   132   1    1     1 https://temankita.id/layanan/multimedia-event
+\layanan\server.html                47   125   1    1     1 https://temankita.id/layanan/server
+\layanan\video-content.html         45   124   1    1     1 https://temankita.id/layanan/video-content
