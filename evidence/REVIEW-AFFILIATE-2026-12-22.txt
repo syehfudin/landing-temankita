@@ -73,3 +73,27 @@
          tracking.js sengaja belum ditautkan (benar).
   GAGAL/GAP: C3 OG image masih logo 810x202 di 10 halaman (target 1200x630).
   TERTUNDA: B8 /portofolio (butuh T-IN-2 foto); sitemap image extension menyusul setelah ada foto.
+
+=== ADDENDUM 15:35 WIB — verifikasi C3 & D2 (menggantikan status GAP) ===
+
+C3 OG CARD: LULUS
+  11 aset live 200 image/jpeg, 44-71 KB: og-home, og-cctv, og-jaringan, og-server,
+  og-live-streaming, og-video-content, og-multimedia-event, og-tentang, og-kontak,
+  og-area-layanan, og-404.
+  Setiap halaman: og:image + og:image:width=1200 + og:image:height=630 + twitter:image
+  menunjuk file yang sama. 404 memakai og-404.jpg dengan status 404 yang benar.
+  Pemeriksaan visual (2 sampel: og-home, og-cctv): hierarki benar, eyebrow per layanan,
+  brand temankita.id, teks di area aman, terbaca pada ukuran thumbnail.
+
+D2 LIGHTHOUSE MOBILE 360: LULUS
+  beranda 98 | layanan 99 | tentang 97 | kontak 99 | area 99 | 404 100
+  LCP 1.6-1.9 s, CLS 0, TBT 0-170 ms. Semua di bawah ambang (LCP <=2.5 s, CLS <=0.1).
+
+Catatan operasional (bukan defect):
+  Permintaan pertama ke /assets/og/og-home.jpg sempat 404 (propagasi edge), uji ulang
+  beberapa saat kemudian 200. Setelah deploy aset baru, tunggu/purge sebelum QA.
+
+Status akhir domain temankita.id:
+  LULUS  : A1 A2 A3 A4(hooks) A5 A6 A7, B1-B7 B9 B10 B11, C3, D1 D2 D4
+  TERTUNDA: B8 /portofolio (T-IN-2 foto), A4/GTM aktif (T-IN-4), C1/C2 + image sitemap (foto),
+            tabel merek CCTV (T-IN-1), NAP (T-IN-3)
