@@ -88,7 +88,7 @@ Status hanya boleh DONE setelah verifikasi **live** tersimpan di `evidence/<ID>-
 
 ## Catatan operasional
 
-- **GTM/GA4 (A4) — BLOCKED.** Tidak ada container GTM maupun Measurement ID di repo/lokal (0 kemunculan `googletagmanager`). `site/assets/tracking.js` sudah dibuat (event `wa_click`, `call_click`, `form_submit`) tetapi **belum ditautkan** sampai ID tersedia. Consent Mode v2 default denied ikut menunggu keputusan CMP/banner.
+- **GTM/GA4 — TERPASANG (event menunggu trigger di container).** Container `GTM-N2G3BBMV` (satu untuk dua domain) dimuat via `assets/gtm.js` dengan **Consent Mode v2 default denied**; `tracking.js` ditautkan di 11 halaman. GA4 `G-6R2DBWWRXK` mengirim `page_view` dengan `gcs=G100` (cookieless). Event `wa_click`, `call_click`, `form_submit` terverifikasi di dataLayer (wa_sparepart khusus videotron). Container belum memuat Custom Event trigger/GA4 Event tag, jadi event belum diteruskan ke GA4 sampai trigger dibuat. Bukti: `evidence/GTM-verify.txt`. CSP nginx diperbarui untuk googletagmanager/google-analytics.
 - **Baseline GSC — KIT SIAP, DATA BLOCKED.** `seo/baseline/gsc-baseline.mjs` + `README.md` siap; penarikan data gagal karena Search Console API 403 (project 12964297199 belum mengaktifkan API) dan service account belum menjadi user properti. Bukti: `videotronbandung/evidence/GSC-baseline-blocked.txt`.
 - `nginx/default.conf` di-bind sebagai file tunggal → setelah `git pull` yang mengubahnya, wajib cek `md5sum` host vs container; bila beda, restart container (bukan sekadar reload).
 - CSP memuat `script-src 'self'`; saat GTM dipasang, CSP harus diperbarui (domain GTM) sebelum `tracking.js` ditautkan.
