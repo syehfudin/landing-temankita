@@ -1,0 +1,12 @@
+﻿D1 QA GATE LIVE - 2026-12-22 15:11:21
+url	status	robots	canonical	h1	jsonld
+/	200	index,follow,max-image-preview:large	https://temankita.id/	1	3
+/layanan/cctv	200	index,follow,max-image-preview:large	https://temankita.id/layanan/cctv	1	3
+/layanan/live-streaming	200	index,follow,max-image-preview:large	https://temankita.id/layanan/live-streaming	1	3
+/layanan/video-content	200	index,follow,max-image-preview:large	https://temankita.id/layanan/video-content	1	3
+/layanan/jaringan	200	index,follow,max-image-preview:large	https://temankita.id/layanan/jaringan	1	3
+/layanan/server	200	index,follow,max-image-preview:large	https://temankita.id/layanan/server	1	3
+/layanan/multimedia-event	200	index,follow,max-image-preview:large	https://temankita.id/layanan/multimedia-event	1	3
+/area-layanan	200	index,follow,max-image-preview:large	https://temankita.id/area-layanan	1	2
+/tentang	200	index,follow,max-image-preview:large	https://temankita.id/tentang	1	3
+/kontak	200	index,follow,max-image-preview:large	https://temankita.id/kontak	1	3

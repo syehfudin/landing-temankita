@@ -1,0 +1,17 @@
+﻿A1 ROUTING/VERIFY LIVE - 2026-12-22 15:11:21 (https://temankita.id)
+/                              code=200 location=
+/layanan/cctv                  code=200 location=
+/layanan/live-streaming        code=200 location=
+/layanan/video-content         code=200 location=
+/layanan/jaringan              code=200 location=
+/layanan/server                code=200 location=
+/layanan/multimedia-event      code=200 location=
+/area-layanan                  code=200 location=
+/tentang                       code=200 location=
+/kontak                        code=200 location=
+/layanan/cctv/                 code=301 location=https://temankita.id/layanan/cctv
+/kontak/                       code=301 location=https://temankita.id/kontak
+/index                         code=301 location=https://temankita.id/
+/index.html                    code=301 location=https://temankita.id/
+/layanan/                      code=404 location=
+/layanan/tidak-ada             code=404 location=

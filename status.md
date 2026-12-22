@@ -3,8 +3,10 @@
 | Field | Isi |
 |---|---|
 | Repo | `C:\Users\cafs-dev-02\Documents\temankita` → `github.com/syehfudin/landing-temankita` |
-| Deploy | `vm-landing` (`~/SourceCode/landing-temankita`), `docker compose up -d`, port `8090` |
-| Terakhir diperbarui | 2026-12-22 |
+| Deploy | `vm-landing` (`~/SourceCode/landing-temankita`), container `landing-temankita-web`, port `8090` → `8080` |
+| Commit ter-deploy | `2b80599` (2026-12-22 15:11 WIB) |
+| Terakhir diperbarui | 2026-12-22 15:12 WIB |
+| Verifikasi live | `https://temankita.id` — 10 URL 200, redirect relatif, 0 loop |
 | Dokumen acuan | `00-HANDOFF.md`, `01-WORKORDER-TEKNIS.md`, `02-SPESIFIKASI-HALAMAN.md`, `03-UIUX.md` |
 
 Status hanya boleh DONE setelah verifikasi **live** tersimpan di `evidence/<ID>-verify.txt`.
@@ -15,13 +17,13 @@ Status hanya boleh DONE setelah verifikasi **live** tersimpan di `evidence/<ID>-
 
 | ID | Task | Status | Bukti |
 |---|---|---|---|
-| A1 | Routing `$uri.html` + 301 `/path/` → `/path` + `/index(.html)` → `/` | DONE | `evidence/A1-verify.txt` |
-| A2 | HSTS, CSP, Permissions-Policy, header keamanan | DONE | `evidence/A2-verify.txt` |
+| A1 | Routing `$uri.html` + 301 `/path/` → `/path` + `/index(.html)` → `/` | DONE (live) | `evidence/A1-verify.txt` |
+| A2 | HSTS, CSP, Permissions-Policy, header keamanan | DONE (live) | `evidence/A2-verify.txt` |
 | A3 | Head standar (title, meta, canonical, OG, robots, theme) di semua halaman | DONE | `evidence/A3-verify.txt` |
-| A4 | `data-cta` / `data-service` / `data-location` | DONE (tanpa `tracking.js`; menunggu T-IN-4) | `evidence/A4-verify.txt` |
+| A4 | `data-cta` / `data-service` / `data-location` | DONE (live, 5/5/5 di beranda; tanpa `tracking.js` sampai T-IN-4) | `evidence/A4-verify.txt` |
 | A5 | `<main>`, navbar dropdown, `aria-current`, footer identik, breadcrumb | DONE | `evidence/A5-verify.txt` |
 | A6 | CSS tabel, `:focus-visible`, `prefers-reduced-motion`, paragraf `--text` | DONE | `evidence/A6-verify.txt` |
-| A7 | Sitemap 10 URL + robots | DONE | `evidence/A7-verify.txt` |
+| A7 | Sitemap 10 URL + robots | DONE (live, 10 `<loc>`) | `evidence/A7-verify.txt` |
 
 ## Task B — Halaman
 
@@ -68,8 +70,21 @@ Status hanya boleh DONE setelah verifikasi **live** tersimpan di `evidence/<ID>-
 | T-IN-5 | Izin klien | `/portofolio` |
 | T-IN-6 | Platform live streaming | detail `/layanan/live-streaming` |
 
+## Insiden 2026-12-22 — redirect `:8080` dan halaman tidak bisa diakses
+
+| Field | Isi |
+|---|---|
+| Gejala | `https://temankita.id/` → `301 http://temankita.id:8080/` (tidak bisa diakses) |
+| Penyebab 1 | `location = /index.html { return 301 /; }` juga menangkap internal redirect dari `index index.html` saat request `/` → loop 301 |
+| Penyebab 2 | `return 301` menghasilkan URL absolut memakai port internal container (`8080`) karena `absolute_redirect`/`port_in_redirect` default `on` |
+| Perbaikan | Guard `$request_uri` pada `/index.html` (commit `5431e53`) + `absolute_redirect off; port_in_redirect off;` (commit `2b80599`) |
+| Penerapan | `vm-landing`: `git pull --ff-only` → `nginx -t` OK → restart container (file bind-mount tunggal berganti inode) |
+| Konfigurasi Docker | **tidak diubah** — compose, port, volume, image tetap |
+| Verifikasi | 10 URL 200; `/layanan/cctv/` → 301 `/layanan/cctv`; `/index` & `/index.html` → 301 `/`; `/layanan/` 404. Bukti `evidence/A1-verify.txt` |
+| Catatan | Untuk perubahan `nginx/default.conf` ke depan: setelah `git pull`, cek `md5sum` host vs container. Bila beda, container perlu restart karena file di-bind satu file (bukan direktori) |
+
 ## Catatan operasional
 
 - `nginx/default.conf` di-bind sebagai file tunggal → setelah `git pull` yang mengubahnya, wajib `docker compose restart web`.
 - CSP memuat `script-src 'self'`; saat GTM dipasang, CSP harus diperbarui (domain GTM) sebelum `tracking.js` ditautkan.
-- `www.temankita.id` belum menjawab (perlu dicek di Cloudflare/DNS) — di luar workorder.
+- `www.temankita.id` **tidak resolve** (`Could not resolve host`) — perlu record DNS/Cloudflare; nginx sudah memuat `server_name www.temankita.id`. Di luar workorder, menunggu keputusan pemilik.

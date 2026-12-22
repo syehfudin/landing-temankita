@@ -1,0 +1,11 @@
+﻿D4 KANIBALISASI LIVE - 2026-12-22 15:11:21
+/                            OK title='Temankita: Jaringan, Server, CCTV &amp; Multimedia'
+/layanan/cctv                OK title='Jasa Pasang CCTV Bandung | Sekolah, Kantor &amp; Rumah'
+/layanan/live-streaming      OK title='Jasa Live Streaming Bandung | Event &amp; Ibadah'
+/layanan/video-content       OK title='Jasa Video Company Profile & Konten Layar LED'
+/layanan/jaringan            OK title='Jasa Instalasi Jaringan Kantor &amp; Sekolah'
+/layanan/server              OK title='Jasa IT Support &amp; Maintenance Server Kantor'
+/layanan/multimedia-event    OK title='Multimedia Event: Kamera, VJ &amp; Operator LED'
+/area-layanan                OK title='Area Layanan: Bandung, Cimahi &amp; Jawa Barat'
+/tentang                     OK title='Tentang Temankita — Holding Jaringan, CCTV & Multimedia'
+/kontak                      OK title='Kontak Temankita &mdash; Konsultasi &amp; Survei Lokasi'
