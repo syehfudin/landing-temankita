@@ -88,6 +88,8 @@ Status hanya boleh DONE setelah verifikasi **live** tersimpan di `evidence/<ID>-
 
 ## Catatan operasional
 
-- `nginx/default.conf` di-bind sebagai file tunggal → setelah `git pull` yang mengubahnya, wajib `docker compose restart web`.
+- **GTM/GA4 (A4) — BLOCKED.** Tidak ada container GTM maupun Measurement ID di repo/lokal (0 kemunculan `googletagmanager`). `site/assets/tracking.js` sudah dibuat (event `wa_click`, `call_click`, `form_submit`) tetapi **belum ditautkan** sampai ID tersedia. Consent Mode v2 default denied ikut menunggu keputusan CMP/banner.
+- **Baseline GSC — KIT SIAP, DATA BLOCKED.** `seo/baseline/gsc-baseline.mjs` + `README.md` siap; penarikan data gagal karena Search Console API 403 (project 12964297199 belum mengaktifkan API) dan service account belum menjadi user properti. Bukti: `videotronbandung/evidence/GSC-baseline-blocked.txt`.
+- `nginx/default.conf` di-bind sebagai file tunggal → setelah `git pull` yang mengubahnya, wajib cek `md5sum` host vs container; bila beda, restart container (bukan sekadar reload).
 - CSP memuat `script-src 'self'`; saat GTM dipasang, CSP harus diperbarui (domain GTM) sebelum `tracking.js` ditautkan.
 - `www.temankita.id` **tidak resolve** (`Could not resolve host`) — perlu record DNS/Cloudflare; nginx sudah memuat `server_name www.temankita.id`. Di luar workorder, menunggu keputusan pemilik.
