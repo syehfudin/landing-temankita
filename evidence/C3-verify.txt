@@ -1,0 +1,62 @@
+﻿C3 OG CARD VERIFY - 2026-12-22 15:22:12 WIB
+
+== File (lokal) ==
+file                            dimensi      bytes
+og-home.jpg                    1200x630      71128
+og-cctv.jpg                    1200x630      56348
+og-live-streaming.jpg          1200x630      59025
+og-video-content.jpg           1200x630      58205
+og-jaringan.jpg                1200x630      58613
+og-server.jpg                  1200x630      55308
+og-multimedia-event.jpg        1200x630      51723
+og-tentang.jpg                 1200x630      49229
+og-kontak.jpg                  1200x630      49467
+og-area-layanan.jpg            1200x630      44886
+og-404.jpg                     1200x630      54269
+
+== Live image HTTP ==
+https://temankita.id/assets/og/og-home.jpg         200 image/jpeg 71128
+https://temankita.id/assets/og/og-cctv.jpg         200 image/jpeg 56348
+https://temankita.id/assets/og/og-live-streaming.jpg 200 image/jpeg 59025
+https://temankita.id/assets/og/og-video-content.jpg 200 image/jpeg 58205
+https://temankita.id/assets/og/og-jaringan.jpg     200 image/jpeg 58613
+https://temankita.id/assets/og/og-server.jpg       200 image/jpeg 55308
+https://temankita.id/assets/og/og-multimedia-event.jpg 200 image/jpeg 51723
+https://temankita.id/assets/og/og-tentang.jpg      200 image/jpeg 49229
+https://temankita.id/assets/og/og-kontak.jpg       200 image/jpeg 49467
+https://temankita.id/assets/og/og-area-layanan.jpg 200 image/jpeg 44886
+https://temankita.id/assets/og/og-404.jpg          200 image/jpeg 54269
+
+== Meta OG per halaman (dari live) ==
+/                            w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-home.jpg
+/layanan/cctv                w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-cctv.jpg
+/layanan/live-streaming      w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-live-streaming.jpg
+/layanan/video-content       w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-video-content.jpg
+/layanan/jaringan            w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-jaringan.jpg
+/layanan/server              w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-server.jpg
+/layanan/multimedia-event    w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-multimedia-event.jpg
+/tentang                     w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-tentang.jpg
+/kontak                      w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-kontak.jpg
+/area-layanan                w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-area-layanan.jpg
+/halaman-tidak-ada           w=1200 h=630 type=image/jpeg twitter=True img=/assets/og/og-404.jpg
+
+== Facebook crawler (facebookexternalhit/1.1) ==
+<meta property="og:title" content="Temankita: Jaringan, Server, CCTV &amp; Multimedia" />
+<meta property="og:image" content="https://temankita.id/assets/og/og-home.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Temankita: jaringan, server, CCTV, dan multimedia" />
+<meta name="twitter:image" content="https://temankita.id/assets/og/og-home.jpg" />
+
+== Facebook Sharing Debugger ==
+- https://developers.facebook.com/tools/debug/?q=https%3A%2F%2Ftemankita.id%2F -> HTTP 400 / redirect login; debugger memerlukan sesi Facebook yang login.
+- https://developers.facebook.com/tools/debug/og/object/?q=... -> HTTP 404 (endpoint lama dihapus).
+- graph.facebook.com scrape tanpa token -> (#2) Service temporarily unavailable (butuh app access token).
+- Verifikasi otomatis tanpa login: fetch UA facebookexternalhit + gambar 200 image/jpeg 1200x630 (di atas).
+- Langkah manual: buka debugger, tempel URL, klik 'Scrape Again' untuk melihat pratinjau.
+
+== Safe zone ==
+- Teks mulai x=140 (10% tepi=120), lebar maks 820 (kanan <=1060, batas 1080).
+- Baris bawah (brand) berakhir <=552 (batas bawah 567).
+- /assets/logo.png tidak diubah; kartu memakai /assets/og/og-*.jpg (baru).

@@ -1,0 +1,17 @@
+﻿D2 LIGHTHOUSE MOBILE 360px - 2026-12-22 15:22:25 WIB
+
+Lighthouse 13.9.1 | Chrome headless | formFactor=mobile | screen 360x740 DSF2 | throttling simulate
+Ambang: LCP <=2.5s, CLS <=0.1, TBT <=200ms (proxy lab INP), skor performa >=90
+
+template            sc     FCP     LCP      TBT   CLS      SI url
+beranda             98   1.6 s   1.6 s   140 ms     0   1.6 s https://temankita.id/
+layanan             99   1.6 s   1.6 s   110 ms     0   1.6 s https://temankita.id/layanan/cctv
+tentang             97   1.6 s   1.9 s   170 ms     0   1.6 s https://temankita.id/tentang
+kontak              99   1.6 s   1.6 s     0 ms     0   1.6 s https://temankita.id/kontak
+area-layanan        99   1.6 s   1.6 s    40 ms     0   1.6 s https://temankita.id/area-layanan
+404 (lokal 200)    100   0.9 s   0.9 s     0 ms     0   0.9 s http://127.0.0.1:8098/404.html
+
+Catatan:
+- URL 404 produksi mengembalikan status 404; Lighthouse menolak mengaudit (runtimeError). Template 404 diukur dari salinan lokal yang disajikan 200 (CSS/JS identik), bukan dari edge Cloudflare.
+- INP tidak tersedia di Lighthouse lab; TBT dipakai sebagai proksi.
+- Semua template <=2.5s LCP, CLS 0, skor >=97 (produksi).

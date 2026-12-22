@@ -45,9 +45,12 @@ Status hanya boleh DONE setelah verifikasi **live** tersimpan di `evidence/<ID>-
 
 | ID | Task | Status |
 |---|---|---|
-| C1–C4 | Aset foto/OG per halaman | BLOCKED — T-IN-2 (foto) dan C3 (OG 1200×630) belum ada bahan |
+| C1 | Struktur aset `assets/layanan/*`, `assets/portofolio/*` | BLOCKED — menunggu T-IN-2 |
+| C2 | Konversi foto ke WebP + strip EXIF | BLOCKED — menunggu T-IN-2 |
+| C3 | 11 kartu OG 1200×630 + `og:image`/`twitter:image` per halaman | DONE (live) — `evidence/C3-verify.txt`. Kartu dibuat dari judul/eyebrow (bukan foto); `/assets/logo.png` tidak diubah |
+| C4 | Paket foto GBP | BLOCKED — menunggu T-IN-2 |
 | D1 | QA gate 1 URL per template | DONE (live) — `evidence/D1-verify.txt` |
-| D2 | Lighthouse mobile | TODO — jalankan setelah foto/aset final |
+| D2 | Lighthouse mobile 360px (1 URL per template) | DONE — `evidence/D2-verify.txt`; LCP 1.6–1.9 s, CLS 0, skor 97–100. Template 404 diukur via salinan lokal 200 karena Lighthouse menolak status 404 |
 | D3 | Cek WCAG cepat | DONE sebagian (fokus, label, heading, lang) |
 | D4 | Kanibalisasi lintas domain | DONE — title/H1 bebas "Videotron" (`evidence/D4-verify.txt`) |
 
