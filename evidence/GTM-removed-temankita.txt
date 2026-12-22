@@ -13,3 +13,9 @@ Verifikasi live:
 - /assets/gtm.js : 404
 - / = 200, /kontak = 200
 - videotronbandung.com tetap memuat GTM (assets/gtm.js = 1)
+
+Catatan cache edge (Cloudflare):
+- Origin /assets/gtm.js = 404.
+- Edge masih menyajikan salinan lama (cf-cache-status HIT, Age ~836s) karena header immutable 7 hari.
+- File tidak direferensikan halaman mana pun (gtm refs = 0), jadi GTM tidak dimuat.
+- Untuk menghapus salinan edge sebelum TTL: Cloudflare > Caching > Purge by URL /assets/gtm.js.
