@@ -1,0 +1,15 @@
+﻿GTM REMOVED — temankita.id — 2026-12-22 17:59:41 WIB
+
+Keputusan: GTM hanya untuk videotronbandung.com. temankita.id tidak memakai GTM/GA4.
+Aksi (commit f1e8b68):
+- hapus <script assets/gtm.js> + noscript iframe dari 11 halaman
+- hapus <script assets/tracking.js> dari 11 halaman
+- hapus site/assets/gtm.js dan site/assets/tracking.js
+- CSP dikembalikan ketat (tanpa googletagmanager/google-analytics)
+
+Verifikasi live:
+- HTML https://temankita.id/ : googletagmanager = 0, GTM-N2G3BBMV = 0, tracking.js = 0
+- CSP live : tidak memuat domain Google
+- /assets/gtm.js : 404
+- / = 200, /kontak = 200
+- videotronbandung.com tetap memuat GTM (assets/gtm.js = 1)
