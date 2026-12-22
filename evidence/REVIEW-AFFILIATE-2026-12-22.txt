@@ -1,0 +1,75 @@
+﻿# REVIEW AFFILIATE - temankita.id - 2026-12-22 15:20 WIB
+# crawl independen setelah deploy (commit 762390d)
+
+## 1. URL & routing
+  /                              200
+  /layanan/cctv                  200
+  /layanan/jaringan              200
+  /layanan/server                200
+  /layanan/live-streaming        200
+  /layanan/video-content         200
+  /layanan/multimedia-event      200
+  /tentang                       200
+  /kontak                        200
+  /area-layanan                  200
+  /portofolio                    404
+  /index                         301
+  /layanan/cctv/                 301
+
+## 2. Header
+  permissions-policy: geolocation=(), microphone=(), camera=()
+  referrer-policy: strict-origin-when-cross-origin
+  strict-transport-security: max-age=31536000; includeSubDomains
+  x-content-type-options: nosniff
+  x-frame-options: SAMEORIGIN
+
+## 3. CSS: URL berversi dipakai halaman
+  /assets/extra.css?v=20261222a = 6087 B | table-wrap=9 | focus-visible=1 | reduced-motion=1 | p->text=True
+
+## 4. Per halaman: h1 / main / data-cta / aria-current / table-wrap / FAQ
+  /                              h1=1 main=1 cta=5 current=0 tbl=0 faq=5
+  /layanan/cctv                  h1=1 main=1 cta=4 current=2 tbl=1 faq=5
+  /layanan/jaringan              h1=1 main=1 cta=4 current=2 tbl=0 faq=5
+  /layanan/server                h1=1 main=1 cta=4 current=2 tbl=0 faq=5
+  /layanan/live-streaming        h1=1 main=1 cta=4 current=2 tbl=1 faq=5
+  /layanan/video-content         h1=1 main=1 cta=4 current=2 tbl=0 faq=5
+  /layanan/multimedia-event      h1=1 main=1 cta=4 current=2 tbl=1 faq=4
+  /tentang                       h1=1 main=1 cta=3 current=1 tbl=0 faq=0
+  /kontak                        h1=1 main=1 cta=7 current=1 tbl=0 faq=0
+  /area-layanan                  h1=1 main=1 cta=4 current=1 tbl=0 faq=0
+
+## 5. Schema
+  /                        AdministrativeArea,Answer,City,FAQPage,Organization,Question,WebSite
+  /layanan/cctv            AdministrativeArea,Answer,BreadcrumbList,City,FAQPage,ListItem,Question,Service
+  /kontak                  BreadcrumbList,ContactPage,ContactPoint,ListItem,Organization
+  /tentang                 AboutPage,BreadcrumbList,ListItem,Organization
+  /area-layanan            BreadcrumbList,ListItem,WebPage
+  LocalBusiness ditemukan: False
+
+## 6. OG image (harus 1200x630, bukan logo)
+  /                        https://temankita.id/assets/logo.png
+  /layanan/cctv            https://temankita.id/assets/logo.png
+  /kontak                  https://temankita.id/assets/logo.png
+  /tentang                 https://temankita.id/assets/logo.png
+  /area-layanan            https://temankita.id/assets/logo.png
+  logo.png = 810 x 202 (bukan 1200x630)
+
+## 7. Sitemap & link mati
+  loc=10 image:image=0
+  href=/portofolio di homepage = 0
+
+## 8. Klaim & placeholder
+  /                          klaim_terlarang=0 placeholder=0
+  /layanan/cctv              klaim_terlarang=0 placeholder=0
+  /layanan/live-streaming    klaim_terlarang=0 placeholder=0
+  /layanan/server            klaim_terlarang=0 placeholder=0
+  /tentang                   klaim_terlarang=0 placeholder=0
+  'sertifikasi' di /tentang hanya pada kalimat disclaimer: 'Kami tidak mencantumkan sertifikasi...' -> aman
+
+## 9. Hasil
+  LULUS: routing, redirect, HSTS/Permissions-Policy, title/meta, 1 H1, main, breadcrumb, data-cta+enum, aria-current,
+         schema (Organization/WebSite/Service/FAQPage/ContactPage/AboutPage, tanpa LocalBusiness), footer identik 10 halaman,
+         sitemap 10 loc, CSS berversi aktif, tabel .table-wrap + th scope=col, tanpa klaim terlarang, tanpa placeholder,
+         tracking.js sengaja belum ditautkan (benar).
+  GAGAL/GAP: C3 OG image masih logo 810x202 di 10 halaman (target 1200x630).
+  TERTUNDA: B8 /portofolio (butuh T-IN-2 foto); sitemap image extension menyusul setelah ada foto.
