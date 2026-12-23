@@ -110,3 +110,26 @@ p{color:var(--text);font-size:1rem}
 .steps{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:.7rem;counter-reset:step}
 .steps li{position:relative;padding-left:2.2rem;color:var(--text)}
 .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:1.5rem;height:1.5rem;display:grid;place-items:center;border-radius:50%;background:rgba(37,99,235,.12);color:var(--brand);font-size:.8rem;font-weight:800}
+
+/* ===== Utility classes (pengganti inline style, untuk CSP strict) ===== */
+.u-img{width:100%!important;height:auto!important;display:block!important}
+.u-pill{padding:.8rem 1rem!important;font-size:.9rem!important}
+.u-clip{margin:0!important;padding:0!important;overflow:hidden!important}
+.u-mt12{margin-top:1.2rem!important}
+.u-hide{display:none!important;visibility:hidden!important}
+.u-pt12-sm{padding-top:1.2rem!important;font-size:.9rem!important}
+.u-mt1{margin-top:1rem!important}
+.u-mt14{margin-top:1.4rem!important}
+.u-pad1{padding:1rem!important}
+.u-pad0clip{padding:0!important;overflow:hidden!important}
+.u-block{display:block!important}
+.u-clip760{margin:0 auto!important;padding:0!important;overflow:hidden!important;max-width:760px!important}
+.u-my04{margin:.4rem 0!important}
+.u-mt15{margin-top:1.5rem!important}
+.u-pt0{padding-top:0!important}
+.u-mt2-fs{margin-top:2rem!important;justify-content:flex-start!important}
+.u-clip640{margin:1.5rem auto 0!important;padding:0!important;overflow:hidden!important;max-width:640px!important}
+.u-clip720{margin:1.2rem 0 0!important;padding:0!important;overflow:hidden!important;max-width:720px!important}
+.u-mt25{margin-top:2.5rem!important}
+.u-listreset{list-style:none!important;padding:0!important;margin:1.5rem 0 0!important}
+.u-tleft-pad{text-align:left!important;padding:.4rem .7rem!important}
